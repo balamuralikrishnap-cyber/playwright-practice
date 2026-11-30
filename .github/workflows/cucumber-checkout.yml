@@ -1,6 +1,8 @@
 name: Sauce Labs Cucumber All Features
 
 on:
+  schedule:
+    - cron: '0 */6 * * *'
   push:
   pull_request:
   workflow_dispatch:
@@ -32,6 +34,20 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cucumber-all-features-report
-          path: reports/cucumber-report.html
+          path: artifacts/**/cucumber-report.html
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Add Cucumber report link to job summary
+        if: always()
+        shell: bash
+        run: |
+          REPORT_PATH="$(find artifacts -name cucumber-report.html -print -quit 2>/dev/null || true)"
+          {
+            echo "## Cucumber Test Report"
+            if [ -n "$REPORT_PATH" ]; then
+              echo "The self-contained HTML report is attached to this run as artifact **cucumber-all-features-report** and can be downloaded and emailed."
+            else
+              echo "The Cucumber report was not downloaded from Sauce Labs. Review the test run and console output."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

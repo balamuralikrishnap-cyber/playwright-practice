@@ -35,7 +35,15 @@ suites:
       format:
         - "progress"
         - "summary"
-        - "html:reports/cucumber-report.html"
+        - "html:__assets__/cucumber-report.html"
+
+artifacts:
+  cleanup: true
+  download:
+    when: always
+    match:
+      - "cucumber-report.html"
+    directory: "./artifacts"
 
 npm:
   usePackageLock: true
