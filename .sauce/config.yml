@@ -1,0 +1,48 @@
+apiVersion: v1alpha
+kind: playwright-cucumberjs
+
+sauce:
+  region: us-west-1
+  concurrency: 1
+  metadata:
+    tags:
+      - checkout
+      - cucumber
+      - playwright
+    build: "$GITHUB_RUN_ID"
+
+defaults:
+  timeout: 10m
+
+playwright:
+  version: 1.65.1
+
+rootDir: ./
+
+suites:
+  - name: SauceDemo checkout
+    browserName: chromium
+    env:
+      CI: "true"
+      PW_BROWSER: chromium
+      PW_HEADLESS: "false"
+    options:
+      paths:
+        - "features/**/*.feature"
+      require:
+        - "support/**/*.js"
+        - "features/step-definitions/**/*.js"
+      tags:
+        - "@checkout"
+      format:
+        - "progress"
+        - "summary"
+        - "html:reports/cucumber-report.html"
+
+npm:
+  usePackageLock: true
+
+reporters:
+  spotlight:
+    enabled: true
+

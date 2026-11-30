@@ -1,0 +1,36 @@
+name: Sauce Labs Cucumber Checkout
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checkout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run checkout scenarios in Sauce Labs
+        uses: saucelabs/saucectl-run-action@v4
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          sauce-username: ${{ secrets.SAUCE_USERNAME }}
+          sauce-access-key: ${{ secrets.SAUCE_ACCESS_KEY }}
+          config-file: .sauce/config.yml
+          region: us-west-1
+          timeout: 15m
+          show-console-log: true
+
+      - name: Upload available Cucumber report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-checkout-report
+          path: reports/cucumber-report.html
+          if-no-files-found: warn
+          retention-days: 14
