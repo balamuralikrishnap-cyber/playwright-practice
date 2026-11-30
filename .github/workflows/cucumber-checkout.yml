@@ -24,7 +24,7 @@ jobs:
           config-file: .sauce/config.yml
           region: us-west-1
           timeout: 15m
-          show-console-log: true
+          showConsoleLog: true
 
       - name: Upload available Cucumber report
         if: always()
