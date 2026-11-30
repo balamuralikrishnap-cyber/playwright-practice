@@ -15,7 +15,7 @@ defaults:
   timeout: 10m
 
 playwright:
-  version: 1.65.1
+  version: 1.63.0
 
 rootDir: ./
 
@@ -45,4 +45,3 @@ npm:
 reporters:
   spotlight:
     enabled: true
-
