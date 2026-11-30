@@ -6,7 +6,7 @@ sauce:
   concurrency: 1
   metadata:
     tags:
-      - checkout
+      - all-features
       - cucumber
       - playwright
     build: "$GITHUB_RUN_ID"
@@ -20,7 +20,7 @@ playwright:
 rootDir: ./
 
 suites:
-  - name: SauceDemo checkout
+  - name: SauceDemo all features
     browserName: chromium
     env:
       CI: "true"
@@ -32,8 +32,6 @@ suites:
       require:
         - "support/**/*.js"
         - "features/step-definitions/**/*.js"
-      tags:
-        - "@checkout"
       format:
         - "progress"
         - "summary"
