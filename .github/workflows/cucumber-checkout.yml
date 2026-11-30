@@ -14,7 +14,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run checkout scenarios in Sauce Labs
+      - name: Run Cucumber Playwright tests on Sauce Labs
         uses: saucelabs/saucectl-run-action@v4
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -22,6 +22,7 @@ jobs:
           sauce-username: ${{ secrets.SAUCE_USERNAME }}
           sauce-access-key: ${{ secrets.SAUCE_ACCESS_KEY }}
           config-file: .sauce/config.yml
+          sauceignore: .sauceignore
           region: us-west-1
           timeout: 15m
           showConsoleLog: true
