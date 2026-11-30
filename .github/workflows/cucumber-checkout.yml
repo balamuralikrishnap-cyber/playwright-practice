@@ -51,3 +51,25 @@ jobs:
               echo "The Cucumber report was not downloaded from Sauce Labs. Review the test run and console output."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Email Cucumber report
+        if: always() && hashFiles('artifacts/**/cucumber-report.html') != ''
+        uses: dawidd6/action-send-mail@v4
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.GMAIL_USERNAME }}
+          password: ${{ secrets.GMAIL_APP_PASSWORD }}
+          subject: Cucumber report - ${{ github.workflow }} (${{ job.status }})
+          to: ${{ secrets.EMAIL_TO }}
+          from: ${{ secrets.GMAIL_USERNAME }}
+          body: |
+            The Cucumber execution for ${{ github.repository }} has completed.
+
+            Status: ${{ job.status }}
+            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            Commit: ${{ github.sha }}
+
+            The attached HTML report contains the Sauce Labs Cucumber results.
+          attachments: artifacts/**/cucumber-report.html
